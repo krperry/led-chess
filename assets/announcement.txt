@@ -1,0 +1,4 @@
+Welcome to LED Chess! Move your pawn, watch your king, and make the machine
+say: I lose. White begins.
+
+Your move!

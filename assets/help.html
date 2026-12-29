@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Chess help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Chess help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Chess by ear</a></li>
+</ul>
+</nav>
+<p>Chess for blind and sighted players. The original game plays like Fidelity's Chess Challenger of 1977, the first chess computer for the home: a wooden box with a board, twelve keys, four red digits and two lights. You can play it entirely by ear, and both kinds of player play the same game by the same rules.</p>
+<p>The extended games have eight levels, clocks, two players, replay, puzzles and endings.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-chess/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it. If there is no release yet, run it from the source code.</p>
+<p>To run from the source code, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<p>This plays like the Chess Challenger by Fidelity of 1977, in its improved form with three levels. You have white and begin.</p>
+<p>Type a move with four keys: letter and number of the square your piece leaves, and of the square where it goes. So E 2 E 4 moves the pawn before your king. Enter plays it, and Delete clears.</p>
+<p>The digits under FROM and TO show your move, and later the move of the computer. One light says CHECK when your king is attacked, and the other says I LOSE when you have won.</p>
+<p>On the handheld the letter A and the number 1 are the same key, B and 2 too, and so on to H and 8. That works here as well.</p>
+<p>Arrow keys look at the board, square by square. Space takes the square for your move: first the piece, then the goal. Then press Enter.</p>
+<p>To castle, move the king two squares, like E 1 G 1. M is the key for a double move: after it you type the king's move, Enter, and then the rook's move and Enter.</p>
+<p>Enter alone goes through all men on the board, one by one. The digits show the square and a sign: 2 pawn, 4 knight, 6 bishop, 8 rook, A queen, C king. An E before it means that it is yours.</p>
+<p>A pawn at the other end becomes a queen. The handheld made no sound, so here you only hear sounds that help blind players.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrow keys</th><td>Look at the squares</td></tr>
+<tr><th scope="row">A to H and 1 to 8</th><td>Type a move, such as E 2 E 4</td></tr>
+<tr><th scope="row">Space</th><td>Take this square for the move, instead of typing</td></tr>
+<tr><th scope="row">Enter</th><td>Play the move that is typed</td></tr>
+<tr><th scope="row">Delete or Minus</th><td>Clear what is typed</td></tr>
+<tr><th scope="row">W</th><td>Who moves, and what is typed</td></tr>
+<tr><th scope="row">L</th><td>The last move</td></tr>
+<tr><th scope="row">P and O</th><td>Your men, and the other side's men</td></tr>
+<tr><th scope="row">T</th><td>The men that were taken</td></tr>
+<tr><th scope="row">K</th><td>Both kings, and check</td></tr>
+<tr><th scope="row">Enter alone</th><td>Go through all men on the board</td></tr>
+<tr><th scope="row">M</th><td>Double move, for castling</td></tr></tbody></table>
+<p>These keys work in every game:</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">R</th><td>What happened last</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the game. The mouse can press the keys and cards in the picture, but is never needed.</p>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has Play, Game type, the game, Options, High scores, Settings and Help. The game remembers what you chose, also the next time you start it.</p>
+<p>Game type is original or extended.</p>
+<h3 id="the-original-game">The original game</h3>
+<p>Options:</p>
+<ul><li><strong>Level of play:</strong> 1; 2; 3. At first 1. In the original: 1 to 3, as on the improved handheld.</li>
+<li><strong>Names of the files:</strong> letters; Anna, Bella, Cesar. At first letters. Letters, or the names Anna, Bella, Cesar, David, Eva, Felix, Gustav and Hector, as blind players often say.</li>
+<li><strong>Computer speed:</strong> slow; regular; fast. At first regular. The pause before the computer thinks.</li></ul>
+<h3 id="the-extended-games">The extended games</h3>
+<ul><li><strong>Chess:</strong> against the computer, with all options</li>
+<li><strong>Two players:</strong> two people at one keyboard, and the board turns around</li></ul>
+<p>Options:</p>
+<ul><li><strong>Computer's level:</strong> 1; 2; 3; 4; 5; 6; 7; 8. At first 2. In the new games: 1 is the easiest, 8 the hardest.</li>
+<li><strong>Your colour:</strong> white; black; by chance. At first white. White begins.</li>
+<li><strong>Clock:</strong> none; 5 minutes; 10 minutes; 3 minutes and 2 seconds a move; 15 minutes and 10 seconds a move. At first none. Time for all moves of one side.</li>
+<li><strong>Taking back:</strong> allowed; not allowed. At first allowed. A game with a move taken back is not a high score.</li>
+<li><strong>Show moves:</strong> on or off. At first off. The picture marks where the piece under the cursor can go. V tells it at any time.</li>
+<li><strong>Names of the files:</strong> letters; Anna, Bella, Cesar. At first letters. Letters, or the names Anna, Bella, Cesar, David, Eva, Felix, Gustav and Hector, as blind players often say.</li>
+<li><strong>Computer speed:</strong> slow; regular; fast. At first regular. The pause before the computer thinks.</li>
+<li><strong>Practice:</strong> Mate in one; Mate in two; Mate with a queen; Mate with a rook; Mate with two rooks; Light or dark.</li></ul>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Chess by the rules of FIDE. You type and choose moves as in the original: four keys, or the arrows with Space, and then Enter. A pawn at the other end asks for its new piece.</p>
+<p>The computer has eight levels. 1 is for beginners. 8 may think for ten seconds or more. You can choose your colour and a clock.</p>
+<p>V tells where the piece under the cursor can go. I tells who attacks this square. L tells the last move, and N all moves in short notation.</p>
+<p>U takes your last move back, if the option allows it. Then the game does not count for the high scores. Page Up and Page Down go back and forward in the game, and the arrows look at that board.</p>
+<p>Checkmate wins. Stalemate, or too few men to mate, is a draw. If the same board comes for the third time, or 50 moves go by without a capture or a pawn move, J claims a draw. After five times or 75 moves the game ends by itself.</p>
+<p>Q pressed twice resigns. X saves the game as a PGN file, which other chess programs can read. The option Names of the files says Anna, Bella, Cesar and so on, which are easy to tell apart.</p>
+<p>In the puzzles you mate in one or two moves; H shows the move. In the endings you mate a lonely king within 50 moves.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrow keys</th><td>Look at the squares</td></tr>
+<tr><th scope="row">A to H and 1 to 8</th><td>Type a move, such as E 2 E 4</td></tr>
+<tr><th scope="row">Space</th><td>Take this square for the move, instead of typing</td></tr>
+<tr><th scope="row">Enter</th><td>Play the move that is typed</td></tr>
+<tr><th scope="row">Delete or Minus</th><td>Clear what is typed</td></tr>
+<tr><th scope="row">W</th><td>Who moves, and what is typed</td></tr>
+<tr><th scope="row">L</th><td>The last move</td></tr>
+<tr><th scope="row">P and O</th><td>Your men, and the other side's men</td></tr>
+<tr><th scope="row">T</th><td>The men that were taken</td></tr>
+<tr><th scope="row">K</th><td>Both kings, and check</td></tr>
+<tr><th scope="row">V</th><td>Where this piece can go</td></tr>
+<tr><th scope="row">I</th><td>Who attacks this square</td></tr>
+<tr><th scope="row">U</th><td>Take back</td></tr>
+<tr><th scope="row">N</th><td>All moves in short notation</td></tr>
+<tr><th scope="row">Page Up and Page Down</th><td>Go through the game</td></tr>
+<tr><th scope="row">J</th><td>Claim a draw</td></tr>
+<tr><th scope="row">Q, twice</th><td>Resign</td></tr>
+<tr><th scope="row">X</th><td>Save the game as a PGN file</td></tr>
+<tr><th scope="row">1 to 4</th><td>New piece for a pawn: queen, rook, bishop, knight</td></tr>
+<tr><th scope="row">H</th><td>In the puzzles: show the move</td></tr></tbody></table>
+<h2 id="practice">Practice</h2>
+<p>Practice is in Options, when Game type is extended.</p>
+<ul><li><strong>Mate in one:</strong> five puzzles</li>
+<li><strong>Mate in two:</strong> five puzzles</li>
+<li><strong>Mate with a queen:</strong> a lonely king and 50 moves</li>
+<li><strong>Mate with a rook:</strong> the same with a rook</li>
+<li><strong>Mate with two rooks:</strong> the same with two rooks</li>
+<li><strong>Light or dark:</strong> ten questions about the colours of squares</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Chess</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the game sounds and no speech. Then it plays like the handheld.</li>
+<li>Game sounds: on or off. These are all the other sounds in a game. The handheld made none, so in the original game there are none.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works. Leaving the window stops the game.</p>
+<h2 id="by-ear">Playing LED Chess by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-game-by-ear">The first game by ear</h3>
+<ol><li>Choose Play. You have white. Type E, 2, E, 4 and press Enter. The computer tells its move.</li>
+<li>Or look around with the arrows: each square tells its name and its piece, with a high tone for light squares and a low one for dark ones. Space takes the piece, and Space on another square puts it there. Enter plays the move.</li>
+<li>P reads all your men, O all men of the other side, L the last move, K both kings and T what was taken.</li>
+<li>In the new games V tells where a piece can go, and I who attacks a square.</li>
+<li>The option Names of the files says Anna 1 and not a 1. Letters such as B, D and E sound alike; the names do not.</li></ol>
+<p>F1 tells you what to do at any time.</p>
+<p>Y</p>
+<p>o</p>
+<p>u</p>
+<p>c</p>
+<p>a</p>
+<p>n</p>
+<p>a</p>
+<p>l</p>
+<p>s</p>
+<p>o</p>
+<p>p</p>
+<p>l</p>
+<p>a</p>
+<p>y</p>
+<p>o</p>
+<p>n</p>
+<p>y</p>
+<p>o</p>
+<p>u</p>
+<p>r</p>
+<p>o</p>
+<p>w</p>
+<p>n</p>
+<p>t</p>
+<p>a</p>
+<p>c</p>
+<p>t</p>
+<p>i</p>
+<p>l</p>
+<p>e</p>
+<p>b</p>
+<p>o</p>
+<p>a</p>
+<p>r</p>
+<p>d</p>
+<p>n</p>
+<p>e</p>
+<p>x</p>
+<p>t</p>
+<p>t</p>
+<p>o</p>
+<p>t</p>
+<p>h</p>
+<p>e</p>
+<p>c</p>
+<p>o</p>
+<p>m</p>
+<p>p</p>
+<p>u</p>
+<p>t</p>
+<p>e</p>
+<p>r</p>
+<p>,</p>
+<p>a</p>
+<p>s</p>
+<p>p</p>
+<p>e</p>
+<p>o</p>
+<p>p</p>
+<p>l</p>
+<p>e</p>
+<p>d</p>
+<p>i</p>
+<p>d</p>
+<p>i</p>
+<p>n</p>
+<p>1</p>
+<p>9</p>
+<p>7</p>
+<p>7</p>
+<p>,</p>
+<p>a</p>
+<p>n</p>
+<p>d</p>
+<p>o</p>
+<p>n</p>
+<p>l</p>
+<p>y</p>
+<p>t</p>
+<p>y</p>
+<p>p</p>
+<p>e</p>
+<p>y</p>
+<p>o</p>
+<p>u</p>
+<p>r</p>
+<p>m</p>
+<p>o</p>
+<p>v</p>
+<p>e</p>
+<p>s</p>
+<p>.</p>
+<h3 id="the-sounds">The sounds</h3>
+<p>Learn the sounds, in Help, plays each of them. Sound quiz tests you.</p>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th></tr></thead><tbody><tr><th scope="row">A light or a dark square</th><td>A high or a low round tone</td></tr>
+<tr><th scope="row">A letter or number is typed</th><td>A short click</td></tr>
+<tr><th scope="row">A square is chosen, or cleared</th><td>A tone up or down</td></tr>
+<tr><th scope="row">A piece is put down (new games)</th><td>A knock, higher for you</td></tr>
+<tr><th scope="row">A piece is taken (new games)</th><td>A crack and a knock</td></tr>
+<tr><th scope="row">Castling (new games)</th><td>Two knocks</td></tr>
+<tr><th scope="row">Check (new games)</th><td>Two high beeps</td></tr>
+<tr><th scope="row">Checkmate (new games)</th><td>Four rising notes</td></tr>
+<tr><th scope="row">A new piece for a pawn (new games)</th><td>Three bells</td></tr>
+<tr><th scope="row">The clock runs out (new games)</th><td>A high tick</td></tr></tbody></table>
+<h3 id="one-ear-or-one-speaker">One ear or one speaker</h3>
+<p>Nothing depends on a side, so mono and stereo tell you the same.</p>
+<h3 id="braille-and-tactile-displays">Braille and tactile displays</h3>
+<p>Everything that is spoken goes through your screen reader, which can also show it in braille. The question keys give the whole state of the game in words, so a one-line display is enough. No key ever has to be held down. This has not been tried with a Monarch or any other device.</p>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Settings, then Announcements, has full, short and off. Off keeps what you must act on. Backspace says the last message again, and R tells what happened before it.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at Sounds for blind players, Game sounds and the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds and words match the game. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader or a braille display, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-chess/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
