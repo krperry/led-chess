@@ -280,7 +280,7 @@ def test_choosing_with_the_arrows(app):
     assert app.spoken[-1] == "It can go to e3, e4."
     app.key(pygame.K_SPACE)
     app.key(pygame.K_UP), app.key(pygame.K_UP)
-    app.key(pygame.K_SPACE), app.key(pygame.K_RETURN)
+    app.key(pygame.K_SPACE)                      # no Enter
     assert app.game.record[0][1] == "e4"
     # now black is at the bottom, and Up goes to lower numbers
     app.key(pygame.K_UP)
@@ -367,3 +367,88 @@ def test_the_picture_and_the_words_show_the_same_men(app):
             piece = app.game.p.b[square]
             if 0 < piece * side < 7:
                 assert name_of(square) in text
+
+
+# ---- Space picks up and puts down ----------------------------------------
+def carry(app, start, to):
+    app.now.cursor = start
+    app.key(pygame.K_SPACE)
+    app.now.cursor = to
+    app.key(pygame.K_SPACE)
+
+
+@pytest.mark.parametrize("kind, line", [
+    ("original", "The original game"), ("extended", "Chess"),
+    ("extended", "Two players")])
+def test_space_plays_and_a_wrong_move_goes_back(app, kind, line):
+    app.set_option("Game type", kind)
+    app.start_play(line, 3)
+    run_for(app, 1)
+    carry(app, 35, 65)                           # e2 to e5
+    assert not app.game.record and app.now.typed == []
+    assert app.now.cursor == 35
+    run_for(app, 1)
+    assert app.spoken[-1].endswith(
+        "The pawn cannot go from e2 to e5. Back on e2.")
+    carry(app, 35, 55)
+    assert app.game.record[0][1] == "e4"
+
+
+def test_a_typed_wrong_move_leaves_the_focus(app):
+    app.start_play("The original game", 3)
+    app.now.cursor = 21
+    write(app, "e2e5")
+    run_for(app, 1)
+    assert app.now.cursor == 21 and "Back on" not in app.spoken[-1]
+
+
+def test_space_needs_a_piece_of_yours_and_puts_back(app):
+    app.start_play("The original game", 3)
+    for square, name in ((55, "e4"), (85, "e7")):
+        app.now.cursor = square
+        app.key(pygame.K_SPACE)
+        assert app.spoken[-1] == f"No white piece on {name}."
+        assert app.now.typed == []
+    app.now.cursor = 35
+    app.key(pygame.K_SPACE)
+    assert app.spoken[-1] == "From e2, your pawn."
+    app.key(pygame.K_SPACE)
+    assert app.spoken[-1] == "Put back." and app.now.typed == []
+
+
+def test_castling_with_a_double_move_and_space(app):
+    app.start_play("The original game", 3)
+    app.now.game = app.game = Chess(start="4k3/8/8/8/8/8/8/4K2R w K - 0 1")
+    app.key(pygame.K_m)
+    carry(app, 25, 27)
+    assert app.spoken[-1] == "Now the rook's move."
+    carry(app, 28, 26)
+    assert app.game.record[0][1].startswith("O-O")
+
+
+def test_a_new_piece_with_space(app):
+    app.set_option("Game type", "extended")
+    app.start_play("Two players", 3)
+    app.now.game = app.game = Chess(
+        human=0, start="7k/P7/8/8/8/8/8/K7 w - - 0 1")
+    carry(app, 81, 91)
+    assert app.spoken[-1].startswith("New piece:")
+    app.key(pygame.K_2)
+    assert app.game.record[0][1].startswith("a8=R")
+
+
+def test_space_in_the_puzzles_and_the_past(app):
+    app.start_play("Mate in one", 3)
+    run_for(app, 1)
+    game = app.game
+    wrong = next(m for m in game.legal if not game.mates(m, 1) and not m[2])
+    carry(app, *wrong[:2])
+    assert game.tries == 1 and app.now.cursor == wrong[0]
+    run_for(app, 1)
+    assert "Back on" in app.spoken[-1]
+    app.set_option("Game type", "extended")
+    app.start_play("Two players", 3)
+    write(app, "e2e4")
+    app.key(pygame.K_PAGEUP)
+    carry(app, 85, 65)
+    assert len(app.game.record) == 1 and "the past" in app.spoken[-1]

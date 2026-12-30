@@ -9,8 +9,10 @@ other, and playing by ear is not an easier game.
 1. Choose Play. You have white. Type E, 2, E, 4 and press Enter. The computer
    tells its move.
 2. Or look around with the arrows: each square tells its name and its piece,
-   with a high tone for light squares and a low one for dark ones. Space takes
-   the piece, and Space on another square puts it there. Enter plays the move.
+   with a high tone for light squares and a low one for dark ones. Space picks
+   the piece up, and Space on another square puts it down. That plays the
+   move, without Enter. If it is not possible, you hear why and are back where
+   the piece stands.
 3. P reads all your men, O all men of the other side, L the last move, K both
    kings and T what was taken.
 4. In the new games V tells where a piece can go, and I who attacks a square.

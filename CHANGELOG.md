@@ -10,6 +10,8 @@ it yet, and their reports are very welcome.
 
 - The keys, digits and lights of 1977
 - Every square, move and attack can be spoken, also as Anna, Bella, Cesar
+- Arrow keys go over the board. Space picks a piece up and puts it down, which
+  plays the move without Enter
 - Eight levels, clocks and two players
 - Puzzles, endings and practice with colours of squares
 - Games are saved for other chess programs

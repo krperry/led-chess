@@ -46,8 +46,11 @@ I LOSE when you have won.
 On the handheld the letter A and the number 1 are the same key, B and 2 too,
 and so on to H and 8. That works here as well.
 
-Arrow keys look at the board, square by square. Space takes the square for
-your move: first the piece, then the goal. Then press Enter.
+Arrow keys look at the board, square by square. You can also move without
+typing. Press Space on your piece to pick it up, go to another square with the
+arrows, and press Space to put it down. That plays the move, without Enter. If
+the move is not possible, you hear why and are back where the piece stands.
+Space on the same square puts the piece back.
 
 To castle, move the king two squares, like E 1 G 1. M is the key for a double
 move: after it you type the king's move, Enter, and then the rook's move and
@@ -64,7 +67,7 @@ you only hear sounds that help blind players.
 |---|---|
 | Arrow keys | Look at the squares |
 | A to H and 1 to 8 | Type a move, such as E 2 E 4 |
-| Space | Take this square for the move, instead of typing |
+| Space | Pick up a piece, and on another square put it down |
 | Enter | Play the move that is typed |
 | Delete or Minus | Clear what is typed |
 | W | Who moves, and what is typed |
@@ -134,8 +137,8 @@ Options:
 ## How to play the extended games
 
 Chess by the rules of FIDE. You type and choose moves as in the original: four
-keys, or the arrows with Space, and then Enter. A pawn at the other end asks
-for its new piece.
+keys and Enter, or the arrows, with Space to pick a piece up and Space to put
+it down. A pawn at the other end asks for its new piece.
 
 The computer has eight levels. 1 is for beginners. 8 may think for ten seconds
 or more. You can choose your colour and a clock.
@@ -162,7 +165,7 @@ you mate a lonely king within 50 moves.
 |---|---|
 | Arrow keys | Look at the squares |
 | A to H and 1 to 8 | Type a move, such as E 2 E 4 |
-| Space | Take this square for the move, instead of typing |
+| Space | Pick up a piece, and on another square put it down |
 | Enter | Play the move that is typed |
 | Delete or Minus | Clear what is typed |
 | W | Who moves, and what is typed |

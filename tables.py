@@ -31,11 +31,12 @@ def minutes(seconds: float) -> str:
 
 class PlayModern(PlayBoard):
     TOPIC = "The new games"
-    HINT = ("Type a move, or arrows and Space, then Enter   V: moves   "
+    HINT = ("Type a move and Enter, or arrows and Space   V: moves   "
             "I: attackers   U: take back   N: all moves   F1: help")
     HELP = [
         "Chess by the rules of FIDE. You type and choose moves as in the "
-        "original: four keys, or the arrows with Space, and then Enter. A "
+        "original: four keys and Enter, or the arrows, with Space to pick "
+        "a piece up and Space to put it down. A "
         "pawn at the other end asks for its new piece.",
         "The computer has eight levels. 1 is for beginners. 8 may think for "
         "ten seconds or more. You can choose your colour and a clock.",
@@ -230,7 +231,7 @@ class PlayModern(PlayBoard):
 
     # ---- what happened ---------------------------------------------------
     def on_undone(self):
-        self.helped = True
+        self.helped, self.typed = True, []
         self.app.play("keys", "unmark")
         self.note("Taken back. " + self.last_text(), log=False)
 
@@ -306,7 +307,7 @@ class PlayPuzzle(PlayModern):
     def side_name(self, side): return COLORS[side].capitalize()
 
     def on_puzzle(self, number, side):
-        self.cursor = self.game.p.kings[-side]
+        self.cursor, self.typed = self.game.p.kings[-side], []
         moves = plural(self.game.need, "move")
         self.after = 0.8 if number > 1 else 0.3
         self.note(f"Puzzle {number}. {COLORS[side].capitalize()} mates in "
@@ -316,7 +317,7 @@ class PlayPuzzle(PlayModern):
     def on_wrong(self, move):
         self.app.play("arcade", "refused")
         self.note(f"{self.at(move[1])} does not mate in time. Try again, or "
-                  "H shows the move.", log=False)
+                  f"H shows the move.{self.back_text()}", log=False)
 
     def on_solved(self, tries):
         self.app.play("arcade", "mate")

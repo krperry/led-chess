@@ -26,7 +26,7 @@ class PlayBoard(Play):
     """The board, the four digits and the words that all games share."""
     KEYS = [("Arrow keys", "Look at the squares"),
             ("A to H and 1 to 8", "Type a move, such as E 2 E 4"),
-            ("Space", "Take this square for the move, instead of typing"),
+            ("Space", "Pick up a piece, and on another square put it down"),
             ("Enter", "Play the move that is typed"),
             ("Delete or Minus", "Clear what is typed"),
             ("W", "Who moves, and what is typed"), ("L", "The last move"),
@@ -36,6 +36,7 @@ class PlayBoard(Play):
     typed: list[int] = []
     cursor = 25                          # e1
     seen = -1                            # a position of the past, or -1
+    back = 0                             # where a refused piece stands again
 
     def questions(self):
         return {pygame.K_w: self.turn_text, pygame.K_l: self.last_text,
@@ -197,6 +198,13 @@ class PlayBoard(Play):
             self.typed_square()
 
     def take_square(self):
+        """Space picks a piece up and puts it down. Putting it down plays
+        the move, exactly as if both squares were typed."""
+        g = self.game
+        if self.seen >= 0:
+            self.app.play("keys", "refused")
+            self.say(self.what_to_do())
+            return
         file, rank = self.cursor % 10 - 1, self.cursor // 10 - 2
         if len(self.typed) not in (0, 2):
             self.typed = []
@@ -205,9 +213,23 @@ class PlayBoard(Play):
             self.app.play("keys", "unmark")
             self.say("Put back.")
             return
+        if not self.typed and g.p.b[self.cursor] * g.side <= 0:
+            self.app.play("keys", "refused")
+            self.say(self.no_piece(self.cursor))
+            return
         self.typed = [*self.typed, file, rank]
-        self.app.play("keys", "mark")
-        self.typed_square()
+        if len(self.typed) == 2:
+            self.app.play("keys", "mark")
+            self.typed_square()
+            return
+        start = self.square(0)
+        if not self.enter():
+            self.cursor = self.back = start
+
+    def back_text(self) -> str:
+        """After a refused move with Space the cursor is at the start."""
+        start, self.back = self.back, 0
+        return f" Back on {self.at(start)}." if start else ""
 
     def square(self, which: int) -> int:
         """The first or the second square that is typed."""
@@ -223,27 +245,29 @@ class PlayBoard(Play):
                 f", {NAMES[abs(piece)]} there"
             self.say(f"To {self.at(self.square(1))}{there}. Enter plays.")
 
-    def enter(self):
+    def enter(self) -> bool:
+        """True if the move was accepted."""
         if len(self.typed) == 4:
-            self.send(self.square(0), self.square(1))
+            return self.send(self.square(0), self.square(1))
         elif self.typed:
             self.app.play("keys", "refused")
             self.say("The move is not complete.")
         else:
             self.app.play("keys", "refused")
             self.say("Type a move first, such as E 2 E 4.")
+        return False
 
-    def send(self, start, to):
+    def send(self, start, to) -> bool:
         """Play from square to square. A new queen, unless told else."""
         g = self.game
         moves = [m for m in g.legal if m[:2] == (start, to)]
         if len(moves) > 1:
             self.new_piece(moves)
-            return
+            return True
         self.typed = []
         self.cursor = to if moves else self.cursor
         self.app.be_quiet()
-        g.play(moves[0] if moves else (start, to, 0))
+        return g.play(moves[0] if moves else (start, to, 0))
 
     def new_piece(self, moves):
         self.typed = []
@@ -253,16 +277,19 @@ class PlayBoard(Play):
     def on_illegal(self, move):
         self.app.play("arcade" if self.SOUNDS else "keys", "refused")
         self.after = 0.2
-        self.note(self.why_not(move), log=False)
+        self.note(self.why_not(move) + self.back_text(), log=False)
 
     SOUNDS = True                        # the original has none
+
+    def no_piece(self, square) -> str:
+        return f"No {COLORS[self.game.side]} piece on {self.at(square)}."
 
     def why_not(self, move) -> str:
         """A short reason, without giving anything away."""
         g = self.game
         piece = g.p.b[move[0]] * g.side
         if piece <= 0:
-            return f"No {COLORS[g.side]} piece on {self.at(move[0])}."
+            return self.no_piece(move[0])
         check = g.p.in_check()
         for attempt in g.p.tries():
             if attempt[:2] == move[:2]:
@@ -330,6 +357,8 @@ class PlayBoard(Play):
             return "The computer thinks."
         if len(self.typed) == 4:
             return "Enter plays the move."
+        if len(self.typed) == 2:
+            return "Go to the new square and press Space, or type it."
         who = f"You have {COLORS[g.side]}" if g.human else \
             f"{COLORS[g.side].capitalize()} moves"
         return f"{who}. Type a move, or choose with arrows and Space."
@@ -367,7 +396,7 @@ class PlayOriginal(PlayBoard):
     TOPIC, RECORD = "The original game", "original"
     SOUNDS = False
     HINT = ("Type a move, like E 2 E 4, and Enter   Arrows: the board   "
-            "Space: choose   Delete: clear   W: turn   F1: help")
+            "Space: pick up, put down   Delete: clear   W: turn   F1: help")
     HELP = [
         "This plays like the Chess Challenger by Fidelity of 1977, in its "
         "improved form with three levels. You have white and begin.",
@@ -379,9 +408,12 @@ class PlayOriginal(PlayBoard):
         "the other says I LOSE when you have won.",
         "On the handheld the letter A and the number 1 are the same key, B "
         "and 2 too, and so on to H and 8. That works here as well.",
-        "Arrow keys look at the board, square by square. Space takes the "
-        "square for your move: first the piece, then the goal. Then press "
-        "Enter.",
+        "Arrow keys look at the board, square by square. You can also move "
+        "without typing. Press Space on your piece to pick it up, go to "
+        "another square with the arrows, and press Space to put it down. "
+        "That plays the move, without Enter. If the move is not possible, "
+        "you hear why and are back where the piece stands. Space on the same "
+        "square puts the piece back.",
         "To castle, move the king two squares, like E 1 G 1. M is the key "
         "for a double move: after it you type the king's move, Enter, and "
         "then the rook's move and Enter.",
@@ -408,13 +440,13 @@ class PlayOriginal(PlayBoard):
     def enter(self):
         if self.typed:
             self.walking = -1
-            super().enter()
-            return
+            return super().enter()
         men = [s for s in SQUARES if self.game.p.b[s]]
         self.walking = (self.walking + 1) % len(men)
         self.cursor = men[self.walking]
         self.app.play("keys", "square", is_light(self.cursor))
         self.say(self.square_text(self.cursor))
+        return False
 
     def more_keys(self, key):
         if key == pygame.K_m:
@@ -425,21 +457,20 @@ class PlayOriginal(PlayBoard):
 
     def send(self, start, to):
         if self.double is None:
-            super().send(start, to)
-            return
+            return super().send(start, to)
         self.double.append((start, to))
         self.typed = []
         if len(self.double) == 1:
             self.say("Now the rook's move.")
-            return
+            return True
         king, rook = self.double
         self.double = None
         # is the rook's move the right one for this castling?
         over = (king[0] + king[1]) // 2
         corner = king[0] + (3 if king[1] > king[0] else -4)
         self.app.be_quiet()
-        self.game.play((*king, 0) if abs(king[1] - king[0]) == 2
-                       and rook == (corner, over) else (*rook, 0))
+        return self.game.play((*king, 0) if abs(king[1] - king[0]) == 2
+                              and rook == (corner, over) else (*rook, 0))
 
     def on_moved(self, side, move, piece, taken, check):
         self.double = None
