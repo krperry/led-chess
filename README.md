@@ -195,6 +195,74 @@ Practice is in Options, when Game type is extended.
 - **Mate with two rooks:** the same with two rooks
 - **Light or dark:** ten questions about the colours of squares
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original game
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Look at the squares. |
+| A | Pick up a piece, and on another square put it down. |
+| B | Clear what is typed. |
+| X | Your men. |
+| Y | The other side's men. |
+| Left bumper | Who moves, and what is typed. |
+| Right bumper | The last move. |
+| Left trigger | Both kings, and check. |
+| Right trigger | Play the move that is typed. |
+| Right stick, left and right | Choose a character. Press the stick to type it. Type a move, such as E 2 E 4. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: The men that were taken; Double move, for castling. |
+
+### Chess, Two players, Mate in one, Mate in two, Mate with a queen, Mate with a rook, Mate with two rooks
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Look at the squares. |
+| A | Pick up a piece, and on another square put it down. |
+| B | Take back. |
+| X | Your men. |
+| Y | The other side's men. |
+| Left bumper | Who moves, and what is typed. |
+| Right bumper | The last move. |
+| Left trigger | Both kings, and check. |
+| Right trigger | Where this piece can go. |
+| Right stick, left and right | Choose a character. Press the stick to type it. Type a move, such as E 2 E 4. New piece for a pawn: queen, rook, bishop, knight. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Play the move that is typed; Clear what is typed; The men that were taken; Who attacks this square; All moves in short notation; Back through the game; Forward through the game; Claim a draw; Resign; Save the game as a PGN file; In the puzzles: show the move. |
+
+### The new games
+
+| Control | What it does |
+| --- | --- |
+| A | In the practice of squares: light. |
+| B | Dark. |
+| Y | The question again. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Chess`.
@@ -260,6 +328,8 @@ on Linux and macOS, but that has not been tried.
 - `puzzles.py`: positions with one way to mate
 - `handheld.py`: keys, words and sounds of the original
 - `tables.py`: keys, words and sounds of the new games
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: the menus, options and high scores
 - `tablesounds.py`: sounds that several games share
 - `players.py`: one running game, and the app around it
