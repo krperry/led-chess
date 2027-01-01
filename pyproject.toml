@@ -1,6 +1,6 @@
 [project]
 name = "led-chess"
-version = "1.2.0"
+version = "1.3.0"
 description = "Chess like the first chess computer of 1977, with eight levels, clocks and puzzles, for blind and sighted players"
 license = "MIT"
 requires-python = ">=3.10"

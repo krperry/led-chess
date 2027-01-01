@@ -4,7 +4,7 @@ import random
 
 import pygame
 import pytest
-from helpers import make_app, run_for
+from helpers import heard, make_app, run_for
 
 from game import ENDINGS, Chess, Ending, Puzzles
 from main import App
@@ -452,3 +452,39 @@ def test_space_in_the_puzzles_and_the_past(app):
     app.key(pygame.K_PAGEUP)
     carry(app, 85, 65)
     assert len(app.game.record) == 1 and "the past" in app.spoken[-1]
+
+
+def hold(monkeypatch, control: bool) -> None:
+    monkeypatch.setattr(pygame.key, "get_mods",
+                        lambda: pygame.KMOD_LCTRL if control else 0)
+
+
+def test_far_jumps(app, monkeypatch):
+    app.set_option("Game type", "extended")
+    app.start_play("Two players", 3)
+    run_for(app, 1)
+
+    def go(key, control=False):
+        hold(monkeypatch, control)
+        app.key(key)
+        return app.spoken[-1].split(",")[0]
+    assert go(pygame.K_UP, True) == "e8"
+    assert go(pygame.K_LEFT, True) == "a8"
+    assert go(pygame.K_DOWN, True) == "a1"
+    assert go(pygame.K_RIGHT, True) == "h1"
+    assert go(pygame.K_HOME) == "a8"
+    assert go(pygame.K_END) == "a1"
+    assert go(pygame.K_HOME, True) == "h8"
+    assert go(pygame.K_END, True) == "h1"
+    before = len(heard(app, "edge"))
+    assert go(pygame.K_END, True) == "h1"        # it is there already
+    assert len(heard(app, "edge")) == before + 1
+    assert go(pygame.K_UP) == "h2"               # one step without Control
+    write(app, "e2e4")
+    assert app.game.record[0][1] == "e4"
+    run_for(app, 1)
+    # now black is at the bottom
+    assert go(pygame.K_HOME) == "h1"
+    assert go(pygame.K_END) == "h8"
+    assert go(pygame.K_HOME, True) == "a1"
+    assert go(pygame.K_END, True) == "a8"

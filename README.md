@@ -52,6 +52,11 @@ arrows, and press Space to put it down. That plays the move, without Enter. If
 the move is not possible, you hear why and are back where the piece stands.
 Space on the same square puts the piece back.
 
+Control with an arrow key goes to the end of the row or column. Home and End go
+to the top left and bottom left corners, and Control with Home and End to the
+top right and bottom right corners. The top is where Up Arrow leads, for
+white and for black.
+
 To castle, move the king two squares, like E 1 G 1. M is the key for a double
 move: after it you type the king's move, Enter, and then the rook's move and
 Enter.
@@ -66,6 +71,9 @@ you only hear sounds that help blind players.
 | Key | What it does |
 |---|---|
 | Arrow keys | Look at the squares |
+| Control with an arrow key | Go to the end of the row or column |
+| Home and End | The top left corner, and the bottom left corner |
+| Control with Home and End | The top right corner, and the bottom right corner |
 | A to H and 1 to 8 | Type a move, such as E 2 E 4 |
 | Space | Pick up a piece, and on another square put it down |
 | Enter | Play the move that is typed |
@@ -164,6 +172,9 @@ you mate a lonely king within 50 moves.
 | Key | What it does |
 |---|---|
 | Arrow keys | Look at the squares |
+| Control with an arrow key | Go to the end of the row or column |
+| Home and End | The top left corner, and the bottom left corner |
+| Control with Home and End | The top right corner, and the bottom right corner |
 | A to H and 1 to 8 | Type a move, such as E 2 E 4 |
 | Space | Pick up a piece, and on another square put it down |
 | Enter | Play the move that is typed |
@@ -216,7 +227,7 @@ Circle, X is Square and Y is Triangle.
 | Left trigger | Both kings, and check. |
 | Right trigger | Play the move that is typed. |
 | Right stick, left and right | Choose a character. Press the stick to type it. Type a move, such as E 2 E 4. |
-| Right stick, up and down | Choose one of these, and press the stick to do it: The men that were taken; Double move, for castling. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: The top left corner; The bottom left corner; The men that were taken; Double move, for castling. |
 
 ### Chess, Two players, Mate in one, Mate in two, Mate with a queen, Mate with a rook, Mate with two rooks
 
@@ -232,7 +243,7 @@ Circle, X is Square and Y is Triangle.
 | Left trigger | Both kings, and check. |
 | Right trigger | Where this piece can go. |
 | Right stick, left and right | Choose a character. Press the stick to type it. Type a move, such as E 2 E 4. New piece for a pawn: queen, rook, bishop, knight. |
-| Right stick, up and down | Choose one of these, and press the stick to do it: Play the move that is typed; Clear what is typed; The men that were taken; Who attacks this square; All moves in short notation; Back through the game; Forward through the game; Claim a draw; Resign; Save the game as a PGN file; In the puzzles: show the move. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: The top left corner; The bottom left corner; Play the move that is typed; Clear what is typed; The men that were taken; Who attacks this square; All moves in short notation; Back through the game; Forward through the game; Claim a draw; Resign; Save the game as a PGN file; In the puzzles: show the move. |
 
 ### The new games
 
